@@ -206,8 +206,20 @@ li + li { margin-top: 0.25em; }
 .nav__submenu a[aria-current="page"] { text-decoration: underline; }
 
 .nav__item:hover > .nav__submenu,
+.nav__item.is-hover > .nav__submenu,
 .nav__item:focus-within > .nav__submenu,
 .nav__item.is-open > .nav__submenu { display: block; }
+
+/* Invisible bridge over the gap between the menu button and its dropdown,
+   so the dropdown stays open while the pointer travels down into it. */
+.nav__submenu::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: calc(-0.5rem - 2px);
+  height: calc(0.5rem + 2px);
+}
 
 @media (max-width: 781px) {
   .nav__toggle { display: block; }
@@ -229,6 +241,8 @@ li + li { margin-top: 0.25em; }
   .nav__link, .nav__parent { font-size: 1.5rem; }
   .nav__parent { cursor: default; }
   .nav__parent::after { display: none; }
+
+  .nav__submenu::before { display: none; }
 
   .nav__submenu {
     display: block;
