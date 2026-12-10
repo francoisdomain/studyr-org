@@ -22,6 +22,26 @@
     });
   }
 
+  // Desktop dropdowns: keep a menu open for a moment after the pointer leaves,
+  // so a slightly diagonal move from the button into the list doesn't close it.
+  var desktop = window.matchMedia('(min-width: 782px)');
+  nav.querySelectorAll('.nav__item').forEach(function (item) {
+    if (!item.querySelector('.nav__submenu')) return;
+    var timer;
+    item.addEventListener('mouseenter', function () {
+      if (!desktop.matches) return;
+      clearTimeout(timer);
+      nav.querySelectorAll('.nav__item.is-hover').forEach(function (el) {
+        if (el !== item) el.classList.remove('is-hover');
+      });
+      item.classList.add('is-hover');
+    });
+    item.addEventListener('mouseleave', function () {
+      if (!desktop.matches) return;
+      timer = setTimeout(function () { item.classList.remove('is-hover'); }, 300);
+    });
+  });
+
   // Desktop dropdowns: click/tap toggles, Escape closes.
   var parents = nav.querySelectorAll('.nav__parent');
   parents.forEach(function (btn) {
